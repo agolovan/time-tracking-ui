@@ -219,6 +219,7 @@
 
 .endpoint-error {
   color: #dc2626;
+  white-space: pre-line;
 }
 
 .nav-button {

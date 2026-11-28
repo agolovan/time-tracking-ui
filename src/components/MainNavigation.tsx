@@ -5,6 +5,7 @@ function MainNavigation() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState('')
 
+  // This function is used to call the API endpoints and handle the response
   const runEndpoint = async (name: string, url: string) => {
     setLoading(name)
     setError('')
@@ -13,14 +14,14 @@ function MainNavigation() {
     try {
       const response = await fetch(url)
 
-      if (!response.ok) {
-        throw new Error(`Request failed with status ${response.status}`)
-      }
-
       const contentType = response.headers.get('content-type')
-      const data = contentType?.includes('application/json')
+      const data: unknown = contentType?.includes('application/json')
         ? await response.json()
         : await response.text()
+
+      if (!response.ok) {
+        HandleErrors(data, response)
+      }
 
       setResult(data)
     } catch (requestError) {
@@ -33,6 +34,27 @@ function MainNavigation() {
       setLoading('')
     }
   }
+
+  const HandleErrors = (data: unknown, response: Response) => {
+      const body = typeof data === 'object' && data !== null ? data : {}
+      const messages: string[] = []
+
+      if ('message' in body && typeof body.message === 'string' && body.message) {
+        messages.push(body.message)
+      }
+
+      if ('errors' in body && Array.isArray(body.errors)) {
+        for (const error of body.errors) {
+          if (typeof error === 'string' && error) {
+            messages.push(error)
+          }
+        }
+      }
+
+      throw new Error(
+        messages.join('\n') || `Request failed with status ${response.status}`
+      )
+    }
 
   return (
     <section className="navigation-panel">
