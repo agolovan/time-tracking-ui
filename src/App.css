@@ -194,11 +194,34 @@
 }
 
 .navigation-panel {
-  width: min(720px, calc(100% - 32px));
+  width: min(1000px, calc(100% - 32px));
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
+}
+
+.endpoint-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.endpoint-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: left;
+}
+
+.endpoint-panel h2 {
+  margin: 0;
 }
 
 .endpoint-result {
@@ -247,12 +270,11 @@
 }
 
 @media (max-width: 480px) {
-  .navigation {
-    width: calc(100% - 32px);
-    flex-direction: column;
+  .endpoint-grid {
+    grid-template-columns: 1fr;
   }
 
-  .nav-button {
+  .endpoint-panel .nav-button {
     width: 100%;
   }
 }
