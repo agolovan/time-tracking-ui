@@ -1,8 +1,10 @@
 import { useContext, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import type { AppDispatch } from '../app/store';
 import TimeEntriesEndpointContext from '../contexts/TimeEntriesEndpointContext';
+import { setTimeEntries } from '../features/timeEntries/timeEntriesSlice';
 import {
   fetchEndpoint,
-  formatResult,
   getErrorMessage,
 } from '../utils/api';
 
@@ -16,18 +18,18 @@ const TimeEntries = ({ title }: TimeEntriesProps) => {
     throw new Error('TimeEntries must be rendered within a TimeEntriesEndpointContext provider.');
   }
 
-  const [timeEntries, setTimeEntries] = useState<unknown>(null);
+  const dispatch = useDispatch<AppDispatch>();
   const [timeEntriesError, setTimeEntriesError] = useState('');
   const [timeEntriesLoading, setTimeEntriesLoading] = useState(false);
 
   const loadTimeEntries = async () => {
     setTimeEntriesLoading(true);
     setTimeEntriesError('');
-    setTimeEntries(null);
+    dispatch(setTimeEntries(null));
 
     try {
       const data = await fetchEndpoint(endpoint);
-      setTimeEntries(data);
+      dispatch(setTimeEntries(data));
     } catch (error) {
       setTimeEntriesError(getErrorMessage(error));
     } finally {
@@ -50,11 +52,6 @@ const TimeEntries = ({ title }: TimeEntriesProps) => {
         <p className="endpoint-error" role="alert">
           {timeEntriesError}
         </p>
-      )}
-      {timeEntries !== null && (
-        <pre className="endpoint-result" aria-live="polite">
-          {formatResult(timeEntries)}
-        </pre>
       )}
     </section>
   );

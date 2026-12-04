@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { API_ENDPOINTS } from '../config/api';
+import type { RootState } from '../app/store';
 import TimeEntriesEndpointContext from '../contexts/TimeEntriesEndpointContext';
 import TimeEntries from './TimeEntries';
 import {
@@ -9,6 +11,9 @@ import {
 } from '../utils/api';
 
 function MainNavigation() {
+  const timeEntries = useSelector(
+    (state: RootState) => state.timeEntries.data,
+  );
   const [departments, setDepartments] = useState<unknown>(null);
   const [departmentsError, setDepartmentsError] = useState('');
   const [departmentsLoading, setDepartmentsLoading] = useState(true);
@@ -49,6 +54,15 @@ function MainNavigation() {
         <TimeEntriesEndpointContext.Provider value={API_ENDPOINTS.timeEntries}>
           <TimeEntries title="Time Entries" />
         </TimeEntriesEndpointContext.Provider>
+
+        <section className="endpoint-panel" aria-labelledby="time-entries-result-heading">
+          <h2 id="time-entries-result-heading">Time Entries Result</h2>
+          {timeEntries !== null && (
+            <pre className="endpoint-result" aria-live="polite">
+              {formatResult(timeEntries)}
+            </pre>
+          )}
+        </section>
       </div>
     </section>
   );
