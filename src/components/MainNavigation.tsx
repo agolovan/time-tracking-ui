@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { API_ENDPOINTS } from '../config/api';
+import TimeEntriesEndpointContext from '../contexts/TimeEntriesEndpointContext';
 import TimeEntries from './TimeEntries';
 import {
   fetchEndpoint,
@@ -45,7 +46,9 @@ function MainNavigation() {
           )}
         </section>
 
-        <TimeEntries title="Time Entries" />
+        <TimeEntriesEndpointContext.Provider value={API_ENDPOINTS.timeEntries}>
+          <TimeEntries title="Time Entries" />
+        </TimeEntriesEndpointContext.Provider>
       </div>
     </section>
   );
