@@ -1,10 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-interface TimeEntriesState {
-  data: unknown | null;
-}
-
-const initialState: TimeEntriesState = {
+const initialState: { data: unknown | null } = {
   data: null,
 };
 
